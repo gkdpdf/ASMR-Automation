@@ -1,0 +1,20 @@
+[
+  {
+    "scene_id": 1,
+    "image_prompt": "Medium Shot of the boy and Fuzzy sitting inside a white delivery truck in a golden desert, cinematic lighting, Pixar style, emotional faces, detailed textures",
+    "video_prompt": "Truck slowly moving forward, sand drifting, boy focused, Fuzzy looking curious, emotional atmosphere",
+    "dialogue": {
+      "boy": "Fuzzy… dil keh raha hai woh yahin kahin hai.",
+      "fuzzy": "Agar dil bol raha hai, toh desert sun raha hoga."
+    }
+  },
+  {
+    "scene_id": 2,
+    "image_prompt": "Close-up of the boy wiping sweat, desert sun glowing, emotional Pixar 3D face",
+    "video_prompt": "Heat waves moving, boy exhales slowly, subtle camera push",
+    "dialogue": {
+      "boy": "Kabhi kabhi lagta hai… hum galat raaste par hain.",
+      "fuzzy": "Galat raasta bhi kahani ka hissa hota hai."
+    }
+  }
+]
