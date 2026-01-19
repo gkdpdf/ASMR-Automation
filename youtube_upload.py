@@ -142,7 +142,7 @@ def upload_video():
     raw_video = "asmr_video.mp4"
     final_video = "youtube_ready.mp4"
 
-    print("🎞 Re-encoding video for better YouTube quality...")
+    print("[INFO] Re-encoding video for better YouTube quality...")
     reencode_for_youtube(raw_video, final_video)
 
     request = youtube.videos().insert(
@@ -162,8 +162,8 @@ def upload_video():
     )
 
     response = request.execute()
-    print("✅ Uploaded Video ID:", response["id"])
-    print("📍 Context Used:", video_context)
+    print("[OK] Uploaded Video ID:", response["id"])
+    print("[INFO] Context Used:", video_context)
 
 # =========================
 # ENTRY POINT
