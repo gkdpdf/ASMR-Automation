@@ -27,59 +27,63 @@ def get_video_context():
 
     contexts = {
         "Monday": (
-            "Ultra slow ASMR fruit cutting. "
-            "Three artificial fruits sliced one by one. "
-            "Heated knife, smooth inner texture reveal, no talking."
+            "Mumbai street food reel. Extremely crowded vada pav stall. "
+            "Adult Indian woman (25+) in tasteful swimsuit-style outfit serving butter-loaded vada pav. "
+            "Steam, chutney spread, fast crowd movement, viral energy."
         ),
         "Tuesday": (
-            "ASMR hydraulic press video. "
-            "Three soft silicone objects compressed slowly. "
-            "Smooth deformation sounds only."
+            "Delhi roadside market packed with people. "
+            "Adult Indian woman (25+) in stylish swimwear preparing stuffed aloo paratha with white butter. "
+            "Heavy crowd, sizzling tawa sounds, high food demand."
         ),
         "Wednesday": (
-            "ASMR soap and wax slicing. "
-            "Three pastel blocks sliced slowly. "
-            "Chalky soft slicing sounds."
+            "Lucknow chowk area, dense evening crowd. "
+            "Adult Indian woman (25+) in modern beachwear grilling soft galouti kebabs. "
+            "Close-ups of texture, people waiting impatiently."
         ),
         "Thursday": (
-            "ASMR kinetic sand cutting. "
-            "Three geometric sand shapes sliced precisely. "
-            "Soft granular ASMR."
+            "Kolkata busy street lane. "
+            "Adult Indian woman (25+) in tasteful swimsuit rolling spicy egg rolls. "
+            "Egg sizzling, sauces dripping, continuous customer flow."
         ),
         "Friday": (
-            "ASMR glass-gel cube slicing. "
-            "Three transparent cubes cut with heated knife. "
-            "Silky slicing sounds."
+            "Hyderabad night food street, heavy rush. "
+            "Adult Indian woman (25+) in beachwear serving aromatic chicken biryani. "
+            "Steam burst, crowd excitement, fast serving pace."
         ),
         "Saturday": (
-            "ASMR metallic foil slicing. "
-            "Three thin soft metal sheets cut slowly. "
-            "Smooth friction ASMR."
+            "Amritsar food street overflowing with people. "
+            "Adult Indian woman (25+) in stylish swimwear brushing butter on crispy kulcha. "
+            "Crunch sound, chole serving, nonstop orders."
         ),
         "Sunday": (
-            "Experimental viral ASMR. "
-            "Three unusual soft synthetic objects. "
-            "Slow motion slicing or deformation."
+            "Chennai busy street morning crowd. "
+            "Adult Indian woman (25+) in swimsuit-style outfit making crispy masala dosa. "
+            "Golden dosa folds, chutney pouring, crowd watching closely."
         )
     }
 
     return contexts.get(day, contexts["Monday"])
-
 
 # =========================
 # METADATA GENERATION
 # =========================
 def generate_metadata(video_context: str):
     prompt = f"""
-You are a YouTube SEO expert specializing in ASMR content.
+You are a YouTube SEO expert specializing in viral Indian street food reels.
 
 Generate:
 1. A catchy YouTube title (max 70 characters)
-2. A YouTube description (2 short paragraphs, calming tone)
-3. Exactly 10 high-quality SEO tags
+2. A YouTube description (2 short paragraphs, energetic foodie tone)
+3. Exactly 10 high-quality SEO tags related to Indian street food
 
 Video context:
 {video_context}
+
+Rules:
+- Focus on food, crowd, city vibe
+- No explicit or adult keywords
+- Optimized for YouTube Shorts / Reels discovery
 
 Return ONLY valid JSON in this format:
 {{
@@ -92,11 +96,10 @@ Return ONLY valid JSON in this format:
     response = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[{"role": "user", "content": prompt}],
-        temperature=0.7
+        temperature=0.8
     )
 
     return json.loads(response.choices[0].message.content)
-
 
 # =========================
 # YOUTUBE AUTH
