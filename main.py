@@ -20,78 +20,103 @@ TASK_FILE = "task_id.txt"
 # =========================
 # PROMPT GENERATOR
 # =========================
+# =========================
+# PROMPT GENERATOR
+# =========================
 def get_daily_prompt():
     day = datetime.now().strftime("%A")
 
     base_quality = """
-4K ultra-high-definition ASMR video.
-Macro close-ups, shallow depth of field, studio lighting, cinematic clarity.
+Ultra-realistic street-food reel.
+Handheld mobile camera style.
+Bright natural daylight.
+Heavy crowd movement, constant foot traffic.
 
-ONLY THREE objects total in the entire video.
-Each object is sliced ONE AT A TIME.
+Adult Indian woman only (25+).
+Wearing stylish swimsuit or beachwear — tasteful, non-explicit.
+Confident, cheerful, influencer-style energy.
 
-Ultra slow-motion slicing.
-Long pauses before and after each cut.
-Camera lingers on the exposed inner texture after slicing.
-
-Perfectly clean cuts.
-No cracking, no shattering, no fragments.
-No blender, no crushing, no breaking.
-
-Low-frequency smooth ASMR sound only.
-Audible slicing friction sound is dominant.
-No sharp transients.
-
-No fast cuts.
-No rushing.
+Primary focus on food textures, steam, spices, garnishing.
+Real Indian street sounds: traffic, vendors, crowd chatter.
+Designed for viral food reels.
+No cinematic filters.
 """
 
     prompts = {
         "Monday": f"""
-Exactly three artificial fruits made of soft synthetic glass-gel and silicone resin.
-A heated razor-sharp knife slices extremely slowly.
-Pause and reveal the inner texture after each cut.
-Soft creamy slicing ASMR only.
+Location: Mumbai street, extremely crowded.
+Dish: Butter-loaded Vada Pav.
+Adult Indian woman in swimsuit runs the stall.
+Close-up of vada frying, butter melting on pav.
+Crowd waiting impatiently.
+She looks at camera and says:
+"Isse achha kahin nahi milega."
 {base_quality}
 """,
+
         "Tuesday": f"""
-Exactly three soft transparent silicone objects.
-Hydraulic press applies pressure extremely slowly.
-Deep smooth compression ASMR only.
+Location: Delhi roadside market, packed crowd.
+Dish: Stuffed Aloo Paratha with white butter.
+Adult Indian woman in stylish swimsuit flipping parathas.
+Steam rising, butter melting.
+People watching closely.
+She says:
+"Delhi ka asli swaad."
 {base_quality}
 """,
+
         "Wednesday": f"""
-Exactly three soap or wax blocks.
-Ultra slow slicing.
-Pause and reveal inner layers.
-Soft chalky slicing ASMR.
+Location: Lucknow chowk area, very crowded.
+Dish: Galouti Kebab with roomali roti.
+Adult Indian woman in tasteful beachwear grilling kebabs.
+Close-up of soft texture breaking.
+Crowd reacting.
+She smiles and says:
+"Itna soft, bhool nahi paoge."
 {base_quality}
 """,
+
         "Thursday": f"""
-Exactly three kinetic sand shapes.
-Slow straight cuts.
-Reveal internal grain.
-Soft granular ASMR.
+Location: Kolkata street food lane, packed evening crowd.
+Dish: Egg Roll.
+Adult Indian woman in swimsuit-style top rolling egg paratha.
+Egg sizzling, sauces dripping.
+People waiting.
+She says:
+"Kolkatta ka favorite roll."
 {base_quality}
 """,
+
         "Friday": f"""
-Exactly three glass-gel cubes.
-Heated knife glides slowly.
-Reveal glossy interior.
-Silky slicing ASMR.
+Location: Hyderabad night street market, heavy rush.
+Dish: Chicken Biryani.
+Adult Indian woman in modern beachwear serving biryani.
+Steam burst when lid opens.
+Crowd excitement.
+She says:
+"Hyderabad ki jaan."
 {base_quality}
 """,
+
         "Saturday": f"""
-Exactly three thin metallic foil layers.
-Slow polished blade slicing.
-Smooth friction ASMR.
+Location: Amritsar food street, extremely crowded.
+Dish: Amritsari Kulcha with chole.
+Adult Indian woman in swimsuit brushing butter.
+Crunchy kulcha break.
+Crowd reactions.
+She says:
+"Butter kam ho hi nahi sakta."
 {base_quality}
 """,
+
         "Sunday": f"""
-Exactly three experimental soft synthetic objects.
-Very slow motion.
-Reveal internal structure.
-Designed for viral retention.
+Location: Chennai busy street, full crowd.
+Dish: Crispy Masala Dosa.
+Adult Indian woman in swimsuit-style outfit spreading batter.
+Golden dosa folding.
+Crowd watching.
+She says:
+"South ka king."
 {base_quality}
 """
     }
@@ -101,11 +126,11 @@ Designed for viral retention.
 
 def add_variation(prompt: str):
     variations = [
-        "Extreme macro lens.",
-        "Top-down cinematic camera.",
-        "Side-angle studio framing.",
-        "Extended slow-motion.",
-        "Warm professional lighting."
+        "Extreme close-up food shots.",
+        "Fast viral reel pacing.",
+        "Crowd reaction focus.",
+        "Street chaos realism.",
+        "Influencer-style direct camera talk."
     ]
     return prompt + "\n\n" + random.choice(variations)
 
