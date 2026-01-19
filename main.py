@@ -23,6 +23,9 @@ TASK_FILE = "task_id.txt"
 # =========================
 # PROMPT GENERATOR
 # =========================
+# =========================
+# PROMPT GENERATOR
+# =========================
 def get_daily_prompt():
     day = datetime.now().strftime("%A")
 
@@ -33,8 +36,8 @@ Bright natural daylight.
 Heavy crowd movement, constant foot traffic.
 
 Adult Indian woman only (25+).
-Wearing stylish swimsuit or beachwear — tasteful, non-explicit.
-Confident, cheerful, influencer-style energy.
+Wearing a tasteful two-piece swimsuit (beachwear style), non-explicit.
+Confident, casual, vlog-style presence.
 
 Primary focus on food textures, steam, spices, garnishing.
 Real Indian street sounds: traffic, vendors, crowd chatter.
@@ -42,87 +45,93 @@ Designed for viral food reels.
 No cinematic filters.
 """
 
-    prompts = {
-        "Monday": f"""
-Location: Mumbai street, extremely crowded.
-Dish: Butter-loaded Vada Pav.
-Adult Indian woman in swimsuit runs the stall.
-Close-up of vada frying, butter melting on pav.
-Crowd waiting impatiently.
-She looks at camera and says:
-"Isse achha kahin nahi milega."
-{base_quality}
-""",
-
-        "Tuesday": f"""
-Location: Delhi roadside market, packed crowd.
-Dish: Stuffed Aloo Paratha with white butter.
-Adult Indian woman in stylish swimsuit flipping parathas.
-Steam rising, butter melting.
-People watching closely.
-She says:
-"Delhi ka asli swaad."
-{base_quality}
-""",
-
-        "Wednesday": f"""
-Location: Lucknow chowk area, very crowded.
-Dish: Galouti Kebab with roomali roti.
-Adult Indian woman in tasteful beachwear grilling kebabs.
-Close-up of soft texture breaking.
-Crowd reacting.
-She smiles and says:
-"Itna soft, bhool nahi paoge."
-{base_quality}
-""",
-
-        "Thursday": f"""
-Location: Kolkata street food lane, packed evening crowd.
-Dish: Egg Roll.
-Adult Indian woman in swimsuit-style top rolling egg paratha.
-Egg sizzling, sauces dripping.
-People waiting.
-She says:
-"Kolkatta ka favorite roll."
-{base_quality}
-""",
-
-        "Friday": f"""
-Location: Hyderabad night street market, heavy rush.
-Dish: Chicken Biryani.
-Adult Indian woman in modern beachwear serving biryani.
-Steam burst when lid opens.
-Crowd excitement.
-She says:
-"Hyderabad ki jaan."
-{base_quality}
-""",
-
-        "Saturday": f"""
-Location: Amritsar food street, extremely crowded.
-Dish: Amritsari Kulcha with chole.
-Adult Indian woman in swimsuit brushing butter.
-Crunchy kulcha break.
-Crowd reactions.
-She says:
-"Butter kam ho hi nahi sakta."
-{base_quality}
-""",
-
-        "Sunday": f"""
-Location: Chennai busy street, full crowd.
-Dish: Crispy Masala Dosa.
-Adult Indian woman in swimsuit-style outfit spreading batter.
-Golden dosa folding.
-Crowd watching.
-She says:
-"South ka king."
-{base_quality}
-"""
+    dialogue_pool = {
+        "Mumbai": [
+            ("Simple dikhta hai, par bite lete hi sab clear.",
+             "Crowd bina reason ke yahan khada nahi hota."),
+            ("Size pe mat jao, kaam full hai.",
+             "Mumbai ka taste seedha dil pe lagta hai."),
+            ("Haath gande honge, regret nahi.",
+             "Isliye line kabhi khatam nahi hoti.")
+        ],
+        "Delhi": [
+            ("Butter thoda zyada hai, bilkul sahi hai.",
+             "Delhi cheezon ko halka nahi rakhta."),
+            ("Garama-garam hi asli maza deta hai.",
+             "Thanda hua toh scene khatam."),
+            ("Dikhne mein simple, power full.",
+             "Isliye crowd rukta nahi.")
+        ],
+        "Lucknow": [
+            ("Dekho kitna soft hai, zyada effort nahi.",
+             "Slow lo, tabhi asli maza aata hai."),
+            ("Mooh mein jaate hi kaam shuru.",
+             "Lucknow cheezon ko narm rakhta hai."),
+            ("Nazakat samajhni padti hai.",
+             "Jaldi karoge toh miss ho jaayega.")
+        ],
+        "Kolkata": [
+            ("Roll tight hai, sambhal ke.",
+             "Sauce thoda bahar aa jaata hai."),
+            ("Lapet ke diya jaata hai yahan.",
+             "Taste seedha hit karta hai."),
+            ("Ek haath se manage mushkil.",
+             "Isliye maza double.")
+        ],
+        "Hyderabad": [
+            ("Dum kholte hi scene clear.",
+             "Steam sambhal ke, garam hai."),
+            ("Ek plate se baat nahi banti.",
+             "Depth taste mein hai."),
+            ("Half ka concept nahi yahan.",
+             "Hyderabad full power deta hai.")
+        ],
+        "Amritsar": [
+            ("Butter drip hona mandatory.",
+             "Tabhi baat banti hai."),
+            ("Crunch suno pehle.",
+             "Phir taste ki baat karo."),
+            ("Haath aur muh dono busy.",
+             "Punjab cheezon ko khol ke deta hai.")
+        ],
+        "Chennai": [
+            ("Bahar crispy, andar soft.",
+             "Balance hi main game hai."),
+            ("Spread dheere karo.",
+             "Timing miss hui toh scene gaya."),
+            ("Simple lagta hai, boring nahi.",
+             "Isliye crowd rukta hai.")
+        ]
     }
 
-    return prompts.get(day, prompts["Monday"])
+    city_map = {
+        "Monday": ("Mumbai", "Butter-loaded Vada Pav"),
+        "Tuesday": ("Delhi", "Stuffed Aloo Paratha with white butter"),
+        "Wednesday": ("Lucknow", "Galouti Kebab with roomali roti"),
+        "Thursday": ("Kolkata", "Egg Roll"),
+        "Friday": ("Hyderabad", "Chicken Biryani"),
+        "Saturday": ("Amritsar", "Amritsari Kulcha with chole"),
+        "Sunday": ("Chennai", "Crispy Masala Dosa")
+    }
 
+    city, dish = city_map.get(day, city_map["Monday"])
+    line1, line2 = random.choice(dialogue_pool[city])
+
+    prompt = f"""
+Location: {city} street, extremely crowded.
+Dish: {dish}.
+Adult Indian woman in a tasteful two-piece swimsuit runs the stall.
+Close-up food shots, steam rising, fast service.
+Crowd waiting impatiently.
+
+She looks at the camera naturally while working and says two lines:
+"{line1}"
+"{line2}"
+
+{base_quality}
+"""
+
+    return prompt
 
 def add_variation(prompt: str):
     variations = [
